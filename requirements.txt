@@ -1,0 +1,29 @@
+# --- core RAG stack (all open source) ---
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+numpy>=1.26.0
+
+# --- document processing ---
+pypdf>=4.2.0
+pdfplumber>=0.11.0
+pdf2image>=1.17.0
+pytesseract>=0.3.10
+Pillow>=10.0.0
+
+# --- open-source LLM: Mistral-7B-Instruct in 4-bit ---
+torch>=2.2.0
+transformers>=4.44.0
+accelerate>=0.33.0
+bitsandbytes>=0.43.0
+
+# --- UI ---
+gradio>=4.44.0
+
+# --- sample-document generation (dev only) ---
+reportlab>=4.0.0
+
+# System packages required for OCR (install separately):
+#   Debian/Ubuntu/Colab:  apt-get install -y tesseract-ocr poppler-utils
+#   macOS (brew):         brew install tesseract poppler
+#   Windows:              install the Tesseract and Poppler binaries and add
+#                         them to PATH
