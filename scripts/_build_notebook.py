@@ -205,8 +205,9 @@ demo_app.build_ui().queue().launch(share=True, debug=False)"""),
 
     ("md", """## Notes on performance
 
-* **Indexing**: roughly 0.4 s per page for digital PDFs; OCR costs about
-  1.5–2.5 s per page at 300 DPI, which dominates ingestion for scanned files.
+* **Indexing**: digital text extraction is effectively free (~2 ms/page); OCR at
+  300 DPI costs roughly 4 s per page on a CPU core and completely dominates
+  ingestion for scanned files. Embedding ~10 chunks takes about a second.
 * **Retrieval**: sub-millisecond on a corpus of this size. `IndexFlatIP` is
   exhaustive, which is the right trade-off below ~100k chunks; beyond that,
   switch to `IndexIVFFlat` or HNSW.

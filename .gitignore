@@ -10,6 +10,10 @@ env/
 # generated FAISS index + chunk store
 data/store/
 
+# deck render artifacts (the .pptx itself is tracked)
+slides/*.pdf
+slides/slide-*.jpg
+
 # gradio / hf caches
 .gradio/
 flagged/
