@@ -41,7 +41,19 @@ open-source components.
     ("code", """%pip install -q \\
     "sentence-transformers>=3.0" faiss-cpu pypdf pdfplumber pdf2image pytesseract \\
     "transformers>=4.44" accelerate bitsandbytes "gradio>=4.44" reportlab
+
+# Colab preinstalls Pillow, and pip's resolution can leave it half-upgraded: new
+# module files sitting next to an older PIL/_typing.py. That only surfaces much
+# later, as "ImportError: cannot import name '_Ink' from 'PIL._typing'" during
+# the first OCR call. Rewriting every PIL file in one pass keeps it consistent.
+%pip install -q --force-reinstall --no-deps --no-cache-dir pillow
+
 print("dependencies installed")"""),
+
+    ("md", """> **If Colab shows a "RESTART SESSION" button after the cell above, click it**,
+> then run the notebook again from the top. Pillow was just replaced on disk, and
+> the already-running kernel is still holding the old copy. The second pass is
+> quick — pip and the model cache both survive a restart."""),
 
     ("code", """import torch
 print("CUDA available:", torch.cuda.is_available())
